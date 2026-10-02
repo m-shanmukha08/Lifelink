@@ -1,0 +1,277 @@
+\\Hospital Module
+package LifeLink;
+import java.util.Scanner;
+
+public class Hospital
+{
+    static Scanner input = new Scanner(System.in);
+
+    static int hospitalId[] = new int[100];
+    static String hospitalName[] = new String[100];
+    static String address[] = new String[100];
+    static long contactNumber[] = new long[100];
+    static int bloodBankCapacity[] = new int[100];
+    static String hospitalStatus[] = new String[100];
+
+    static int hospitalCount = 0;
+    static int ch;
+
+
+    static void registerHospital()
+    {
+        System.out.println("Enter Hospital ID : ");
+        hospitalId[hospitalCount] = input.nextInt();
+        input.nextLine();
+
+        System.out.println("Enter Hospital Name : ");
+        hospitalName[hospitalCount] = input.nextLine();
+
+        System.out.println("Enter Hospital Address : ");
+        address[hospitalCount] = input.nextLine();
+
+        System.out.println("Enter Hospital Contact Number : ");
+        contactNumber[hospitalCount] = input.nextLong();
+        input.nextLine();
+
+        System.out.println("Enter Blood Bank Capacity : ");
+        bloodBankCapacity[hospitalCount] = input.nextInt();
+        input.nextLine();
+
+        System.out.println("Enter Hospital Status : ");
+        hospitalStatus[hospitalCount] = input.nextLine();
+
+        hospitalCount++;
+
+        System.out.println("Hospital Registered Successfully !");
+    }
+
+
+    static void displayHospital()
+    {
+        for(int i = 0; i < hospitalCount; i++)
+        {
+            System.out.println("---- Hospital Details ----");
+
+            System.out.println("Hospital ID is : " + hospitalId[i]);
+
+            System.out.println("Hospital Name is : " + hospitalName[i]);
+
+            System.out.println("Hospital Address is : " + address[i]);
+
+            System.out.println("Hospital Contact Number is : "
+                    + contactNumber[i]);
+
+            System.out.println("Blood Bank Capacity is : "
+                    + bloodBankCapacity[i]);
+
+            System.out.println("Hospital Status is : "
+                    + hospitalStatus[i]);
+
+            System.out.println(" ");
+        }
+    }
+
+
+    static void updateHospital()
+    {
+        System.out.println("Enter Hospital ID to update details : ");
+
+        int id = input.nextInt();
+        input.nextLine();
+
+        int index = -1;
+
+        for(int i = 0; i < hospitalCount; i++)
+        {
+            if(hospitalId[i] == id)
+            {
+                index = i;
+                break;
+            }
+        }
+
+        if(index != -1)
+        {
+            System.out.println(" ");
+            System.out.println("____________________________");
+
+            System.out.println("1. Hospital Name");
+            System.out.println("2. Hospital Address");
+            System.out.println("3. Contact Number");
+            System.out.println("4. Blood Bank Capacity");
+            System.out.println("5. Hospital Status");
+
+            System.out.println("____________________________");
+
+            System.out.println("Enter your Choice : ");
+
+            ch = input.nextInt();
+            input.nextLine();
+
+            switch(ch)
+            {
+                case 1:
+
+                    System.out.println("Enter New Hospital Name : ");
+                    hospitalName[index] = input.nextLine();
+
+                    break;
+
+
+                case 2:
+
+                    System.out.println("Enter New Hospital Address : ");
+                    address[index] = input.nextLine();
+
+                    break;
+
+
+                case 3:
+
+                    System.out.println("Enter New Contact Number : ");
+                    contactNumber[index] = input.nextLong();
+                    input.nextLine();
+
+                    break;
+
+
+                case 4:
+
+                    System.out.println("Enter New Blood Bank Capacity : ");
+                    bloodBankCapacity[index] = input.nextInt();
+                    input.nextLine();
+
+                    break;
+
+
+                case 5:
+
+                    System.out.println("Enter New Hospital Status : ");
+                    hospitalStatus[index] = input.nextLine();
+
+                    break;
+
+
+                default:
+
+                    System.out.println("!----wrong option----!");
+            }
+        }
+
+        else
+        {
+            System.out.println("!----Invalid Hospital ID----!");
+        }
+    }
+
+
+    static void updateBloodStock()
+    {
+        System.out.println("Enter Hospital ID to update Blood Stock : ");
+
+        int id = input.nextInt();
+        input.nextLine();
+
+        int index = -1;
+
+        for(int i = 0; i < hospitalCount; i++)
+        {
+            if(hospitalId[i] == id)
+            {
+                index = i;
+                break;
+            }
+        }
+
+        if(index != -1)
+        {
+            System.out.println("Current Blood Bank Capacity : "
+                    + bloodBankCapacity[index]);
+
+            System.out.println(" ");
+
+            System.out.println("Enter Updated Blood Bank Capacity : ");
+
+            bloodBankCapacity[index] = input.nextInt();
+            input.nextLine();
+
+            System.out.println("Blood Stock Updated Successfully !");
+        }
+
+        else
+        {
+            System.out.println("!----Invalid Hospital ID----!");
+        }
+    }
+
+
+    static void viewBloodRequests()
+    {
+        System.out.println("Enter Hospital ID to view Blood Requests : ");
+
+        int id = input.nextInt();
+        input.nextLine();
+
+        int index = -1;
+
+        for(int i = 0; i < hospitalCount; i++)
+        {
+            if(hospitalId[i] == id)
+            {
+                index = i;
+                break;
+            }
+        }
+
+        if(index != -1)
+        {
+            System.out.println(" ");
+            System.out.println("---- Hospital Blood Request Details ----");
+
+            System.out.println("Hospital ID : " + hospitalId[index]);
+
+            System.out.println("Hospital Name : " + hospitalName[index]);
+
+            System.out.println("Blood Bank Capacity : "
+                    + bloodBankCapacity[index]);
+
+            System.out.println(" ");
+
+            System.out.println("Blood requests submitted by this hospital "
+                    + "will be displayed here.");
+        }
+
+        else
+        {
+            System.out.println("!----Invalid Hospital ID----!");
+        }
+    }
+
+
+    public static void main(String[] args)
+    {
+        registerHospital();
+
+        System.out.printf("\n--- Original Hospital Details ---\n");
+
+        displayHospital();
+
+        System.out.println(" ");
+
+        updateHospital();
+
+        System.out.printf("\n--- Updated Hospital Details ---\n");
+
+        displayHospital();
+
+        System.out.println(" ");
+
+        updateBloodStock();
+
+        System.out.println(" ");
+
+        viewBloodRequests();
+
+        input.close();
+    }
+}
