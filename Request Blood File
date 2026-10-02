@@ -1,0 +1,328 @@
+\\ Blood Request File
+package LifeLink;
+import java.util.Scanner;
+
+public class BloodRequest
+{
+    static Scanner input = new Scanner(System.in);
+
+    static int requestId[] = new int[100];
+    static String requesterName[] = new String[100];
+    static String bloodGroup[] = new String[100];
+    static int unitsRequired[] = new int[100];
+    static String requestDate[] = new String[100];
+    static String urgencyLevel[] = new String[100];
+    static String requestStatus[] = new String[100];
+
+    static int assignedDonorId[] = new int[100];
+
+    static int requestCount = 0;
+    static int ch;
+
+
+    static void createRequest()
+    {
+        System.out.println("Enter requester Id : ");
+        requestId[requestCount] = input.nextInt();
+        input.nextLine();
+
+        System.out.println("Enter requester Name : ");
+        requesterName[requestCount] = input.nextLine();
+
+        System.out.println("Enter blood Group : ");
+        bloodGroup[requestCount] = input.nextLine();
+
+        System.out.println("Enter units Required : ");
+        unitsRequired[requestCount] = input.nextInt();
+        input.nextLine();
+
+        System.out.println("Enter request Date : ");
+        requestDate[requestCount] = input.nextLine();
+
+        System.out.println("Select Urgency Level : ");
+
+        System.out.println("1. Normal");
+        System.out.println("2. Urgent");
+        System.out.println("3. Emergency");
+
+        System.out.println("Enter your choice : ");
+
+        int ch2 = input.nextInt();
+        input.nextLine();
+
+        switch(ch2)
+        {
+            case 1:
+                urgencyLevel[requestCount] = "Normal";
+                break;
+
+            case 2:
+                urgencyLevel[requestCount] = "Urgent";
+                break;
+
+            case 3:
+                urgencyLevel[requestCount] = "Emergency";
+                break;
+
+            default:
+                urgencyLevel[requestCount] = "Invalid choice";
+        }
+
+        System.out.println("Enter requestStatus : ");
+        requestStatus[requestCount] = input.nextLine();
+
+        assignedDonorId[requestCount] = 0;
+
+        requestCount++;
+
+        System.out.println("Request Created Successfully !");
+    }
+
+
+    static void displayRequest()
+    {
+        for(int i = 0; i < requestCount; i++)
+        {
+            System.out.println("----Requester details -----");
+
+            System.out.println("requestId is : " + requestId[i]);
+
+            System.out.println("requesterName is : " + requesterName[i]);
+
+            System.out.println("bloodGroup is : " + bloodGroup[i]);
+
+            System.out.println("unitsRequired is : " + unitsRequired[i]);
+
+            System.out.println("requestDate is : " + requestDate[i]);
+
+            System.out.println("urgencyLevel is : " + urgencyLevel[i]);
+
+            System.out.println("requestStatus is : " + requestStatus[i]);
+
+            if(assignedDonorId[i] == 0)
+            {
+                System.out.println("Assigned Donor ID : No Donor Assigned");
+            }
+            else
+            {
+                System.out.println("Assigned Donor ID : " + assignedDonorId[i]);
+            }
+
+            System.out.println(" ");
+        }
+    }
+
+
+    static void updateRequest()
+    {
+        System.out.println("Enter id to change original details : ");
+
+        int id = input.nextInt();
+        input.nextLine();
+
+        int index = -1;
+
+        for(int i = 0; i < requestCount; i++)
+        {
+            if(requestId[i] == id)
+            {
+                index = i;
+                break;
+            }
+        }
+
+        if(index != -1)
+        {
+            System.out.println(" ");
+            System.out.println("____________________________ ");
+
+            System.out.println("1. requesterName : ");
+            System.out.println("2. bloodGroup : ");
+            System.out.println("3. unitsRequired : ");
+            System.out.println("4. requestDate : ");
+            System.out.println("5. urgencyLevel : ");
+            System.out.println("6. requestStatus : ");
+
+            System.out.println("__________________________________________");
+
+            System.out.println("Enter your Choice : ");
+
+            ch = input.nextInt();
+            input.nextLine();
+
+            switch(ch)
+            {
+                case 1:
+                    System.out.println("Enter new requesterName : ");
+                    requesterName[index] = input.nextLine();
+                    break;
+
+                case 2:
+                    System.out.println("Enter new bloodGroup : ");
+                    bloodGroup[index] = input.nextLine();
+                    break;
+
+                case 3:
+                    System.out.println("Enter new unitsRequired : ");
+                    unitsRequired[index] = input.nextInt();
+                    input.nextLine();
+                    break;
+
+                case 4:
+                    System.out.println("Enter new requestDate : ");
+                    requestDate[index] = input.nextLine();
+                    break;
+
+                case 5:
+
+                    System.out.println("Select new urgencyLevel : ");
+
+                    System.out.println("1. Normal");
+                    System.out.println("2. Urgent");
+                    System.out.println("3. Emergency");
+
+                    System.out.println("Enter your choice : ");
+
+                    int ch2 = input.nextInt();
+                    input.nextLine();
+
+                    switch(ch2)
+                    {
+                        case 1:
+                            urgencyLevel[index] = "Normal";
+                            break;
+
+                        case 2:
+                            urgencyLevel[index] = "Urgent";
+                            break;
+
+                        case 3:
+                            urgencyLevel[index] = "Emergency";
+                            break;
+
+                        default:
+                            System.out.println("Invalid choice");
+                    }
+
+                    break;
+
+                case 6:
+                    System.out.println("Enter new requestStatus : ");
+                    requestStatus[index] = input.nextLine();
+                    break;
+
+                default:
+                    System.out.println("!----wrong option----!");
+            }
+        }
+
+        else
+        {
+            System.out.println("!----wrong request ID----!");
+        }
+    }
+
+
+    static void assignDonor()
+    {
+        System.out.println("Enter Request ID to assign donor : ");
+
+        int id = input.nextInt();
+        input.nextLine();
+
+        int index = -1;
+
+        for(int i = 0; i < requestCount; i++)
+        {
+            if(requestId[i] == id)
+            {
+                index = i;
+                break;
+            }
+        }
+
+        if(index != -1)
+        {
+            System.out.println("Required Blood Group : " + bloodGroup[index]);
+
+            System.out.println("Enter Donor ID to assign : ");
+
+            assignedDonorId[index] = input.nextInt();
+            input.nextLine();
+
+            System.out.println("Donor Assigned Successfully !");
+        }
+
+        else
+        {
+            System.out.println("!----Invalid Request ID----!");
+        }
+    }
+
+
+    static void closeRequest()
+    {
+        System.out.println("Enter Request ID to close : ");
+
+        int id = input.nextInt();
+        input.nextLine();
+
+        int index = -1;
+
+        for(int i = 0; i < requestCount; i++)
+        {
+            if(requestId[i] == id)
+            {
+                index = i;
+                break;
+            }
+        }
+
+        if(index != -1)
+        {
+            requestStatus[index] = "Closed";
+
+            System.out.println(" ");
+            System.out.println("Details Submitted Successfully !");
+            System.out.println(" ");
+            System.out.println("Request Closed Successfully !");
+        }
+
+        else
+        {
+            System.out.println("!----Invalid Request ID----!");
+        }
+    }
+
+
+    public static void main(String[] args)
+    {
+        createRequest();
+
+        System.out.printf("\n---old original details---\n");
+        displayRequest();
+
+        updateRequest();
+
+        System.out.printf("\n----Updated details----\n");
+        displayRequest();
+
+        System.out.println(" ");
+
+        assignDonor();
+
+        System.out.println(" ");
+
+        displayRequest();
+
+        System.out.println(" ");
+
+        closeRequest();
+
+        System.out.println(" ");
+
+        displayRequest();
+
+        input.close();
+    }
+}
