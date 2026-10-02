@@ -1,0 +1,338 @@
+\\Donor Details
+  
+ 
+ 
+ package LifeLink;
+import java.util.Scanner;
+
+public class Donor
+{
+    static Scanner input = new Scanner(System.in);
+
+    static int donorId[] = new int[100];
+    static int age[] = new int[100];
+
+    static String donorName[] = new String[100];
+    static String bloodGroup[] = new String[100];
+    static String email[] = new String[100];
+    static String address[] = new String[100];
+    static String availabilityStatus[] = new String[100];
+
+    static long mobileNumber[] = new long[100];
+
+    static int donorCount = 0;
+
+    static String date[][] = new String[100][20];
+    static String Bgroup[][] = new String[100][20];
+    static String location[][] = new String[100][20];
+    static int donationCount[] = new int[100];
+
+    static int i;
+
+
+    static void registerDonor()
+    {
+        System.out.println("Enter Donor Name : ");
+        donorName[donorCount] = input.nextLine();
+
+        System.out.println("Enter Donor ID : ");
+        donorId[donorCount] = input.nextInt();
+        input.nextLine();
+
+        System.out.println("Enter Blood Group : ");
+        bloodGroup[donorCount] = input.nextLine();
+
+        System.out.println("Enter Donor Age : ");
+        age[donorCount] = input.nextInt();
+        input.nextLine();
+
+        System.out.println("Enter Donor Mobile Number : ");
+        mobileNumber[donorCount] = input.nextLong();
+        input.nextLine();
+
+        System.out.println("Enter Email Address : ");
+        email[donorCount] = input.nextLine();
+
+        System.out.println("Enter Donor Address : ");
+        address[donorCount] = input.nextLine();
+
+        System.out.println("Enter Availability Status : ");
+        availabilityStatus[donorCount] = input.nextLine();
+
+        donorCount++;
+
+        System.out.println("Donor Registered Successfully !");
+    }
+
+
+    static void updateDonor()
+    {
+        System.out.println("Enter donor id to update Donor info : ");
+        int donorId_2 = input.nextInt();
+        input.nextLine();
+
+        int index = -1;
+
+        for(i = 0; i < donorCount; i++)
+        {
+            if(donorId[i] == donorId_2)
+            {
+                index = i;
+                break;
+            }
+        }
+
+        if(index != -1)
+        {
+            System.out.println(" ");
+
+            System.out.println("1. UPDATE DONOR NAME ");
+            System.out.println("2. UPDATE DONOR AGE ");
+            System.out.println("3. UPDATE DONOR MOBILE NUMBER ");
+            System.out.println("4. UPDATE DONOR EMAIL ADDRESS ");
+            System.out.println("5. UPDATE DONOR ADDRESS ");
+            System.out.println("6. UPDATE DONOR AVAILABILITY STATUS ");
+
+            System.out.println(" ");
+            System.out.println("Enter The Option You Want To Update : ");
+
+            int choice = input.nextInt();
+            input.nextLine();
+
+            switch(choice)
+            {
+                case 1:
+                    System.out.println("Enter Name : ");
+                    donorName[index] = input.nextLine();
+                    break;
+
+                case 2:
+                    System.out.println("Enter Donor Age : ");
+                    age[index] = input.nextInt();
+                    input.nextLine();
+                    break;
+
+                case 3:
+                    System.out.println("Enter Donor Mobile Number : ");
+                    mobileNumber[index] = input.nextLong();
+                    input.nextLine();
+                    break;
+
+                case 4:
+                    System.out.println("Enter Email Address : ");
+                    email[index] = input.nextLine();
+                    break;
+
+                case 5:
+                    System.out.println("Enter Donor Address : ");
+                    address[index] = input.nextLine();
+                    break;
+
+                case 6:
+                    System.out.println("Enter Availability Status : ");
+                    availabilityStatus[index] = input.nextLine();
+                    break;
+
+                default:
+                    System.out.println("CHOOSE VALID OPTION PLEASE !");
+            }
+        }
+
+        else
+        {
+            System.out.println("Invalid Donor ID . Please check and try again !");
+            return;
+        }
+    }
+
+
+    static void displayDonor()
+    {
+        for(i = 0; i < donorCount; i++)
+        {
+            System.out.println("Donor Name is : " + donorName[i]);
+            System.out.println("Donor ID is : " + donorId[i]);
+            System.out.println("Donor Blood Group is : " + bloodGroup[i]);
+            System.out.println("Donor Age is : " + age[i]);
+            System.out.println("Donor Mobile Number is : " + mobileNumber[i]);
+            System.out.println("Donor Email Address is : " + email[i]);
+            System.out.println("Donor Address is : " + address[i]);
+            System.out.println("Donor Availability Status is : " + availabilityStatus[i]);
+            System.out.println(" ");
+        }
+    }
+
+
+    static void updateAvailability()
+    {
+        System.out.println("Enter donor id to update availability : ");
+        int donorId_2 = input.nextInt();
+        input.nextLine();
+
+        int index = -1;
+
+        for(i = 0; i < donorCount; i++)
+        {
+            if(donorId[i] == donorId_2)
+            {
+                index = i;
+                break;
+            }
+        }
+
+        if(index != -1)
+        {
+            int choice_2;
+
+            System.out.println("Current Donor Status : " + availabilityStatus[index]);
+            System.out.println(" ");
+
+            System.out.println("1. AVAILABLE");
+            System.out.println("2. NOT AVAILABLE");
+
+            System.out.println(" ");
+            System.out.println("Enter Your Choice : ");
+
+            choice_2 = input.nextInt();
+            input.nextLine();
+
+            switch(choice_2)
+            {
+                case 1:
+                    availabilityStatus[index] = "AVAILABLE";
+                    break;
+
+                case 2:
+                    availabilityStatus[index] = "NOT AVAILABLE";
+                    break;
+
+                default:
+                    System.out.println("Enter Valid Option !!!");
+                    return;
+            }
+        }
+
+        else
+        {
+            System.out.println("Invalid Donor ID . Please check and try again !");
+        }
+    }
+
+
+    static void donationHistory()
+    {
+        System.out.println("Enter donor id : ");
+        int donorId_2 = input.nextInt();
+        input.nextLine();
+
+        int index = -1;
+
+        for(i = 0; i < donorCount; i++)
+        {
+            if(donorId[i] == donorId_2)
+            {
+                index = i;
+                break;
+            }
+        }
+
+        if(index != -1)
+        {
+            System.out.println("Enter number of donations Done : ");
+            int n = input.nextInt();
+            input.nextLine();
+
+            donationCount[index] = n;
+
+            for(i = 0; i < n; i++)
+            {
+                System.out.println("Enter Date : ");
+                date[index][i] = input.nextLine();
+
+                System.out.println("Enter Blood Group : ");
+                Bgroup[index][i] = input.nextLine();
+
+                System.out.println("Enter Location : ");
+                location[index][i] = input.nextLine();
+            }
+
+            System.out.println("Donation History Added Successfully !");
+        }
+
+        else
+        {
+            System.out.println("Invalid Donor ID . Please check and try again !");
+        }
+    }
+
+
+    static void viewDonationHistory()
+    {
+        System.out.println("Enter donor id to view donation history : ");
+        int donorId_2 = input.nextInt();
+        input.nextLine();
+
+        int index = -1;
+
+        for(i = 0; i < donorCount; i++)
+        {
+            if(donorId[i] == donorId_2)
+            {
+                index = i;
+                break;
+            }
+        }
+
+        if(index != -1)
+        {
+            System.out.println(" ");
+            System.out.println("Donor : " + donorName[index]);
+
+            System.out.println(" ");
+            System.out.println("Donation       Date :          Blood Group :       Location : ");
+
+            for(i = 0; i < donationCount[index]; i++)
+            {
+                System.out.println((i + 1) + "              "
+                        + date[index][i] + "          "
+                        + Bgroup[index][i] + "              "
+                        + location[index][i]);
+            }
+        }
+
+        else
+        {
+            System.out.println("Invalid Donor ID . Please check and try again !");
+        }
+    }
+
+
+    public static void main(String[] args)
+    {
+        registerDonor();
+
+        System.out.println(" ");
+
+        updateAvailability();
+
+        System.out.println(" ");
+
+        displayDonor();
+
+        System.out.println(" ");
+
+        updateDonor();
+
+        System.out.println(" ");
+
+        displayDonor();
+
+        System.out.println(" ");
+
+        donationHistory();
+
+        System.out.println(" ");
+
+        viewDonationHistory();
+    }
+}
