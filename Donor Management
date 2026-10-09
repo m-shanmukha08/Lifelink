@@ -1,0 +1,191 @@
+//Donor Management 
+
+
+import java.util.Scanner;
+
+public class DonationManagement {
+
+    private int donationId;
+    private int donorId;
+    private int hospitalId;
+    private String donationDate;
+    private int donatedUnits;
+    private String donationStatus;
+
+    static Scanner input = new Scanner(System.in);
+
+    // Default Constructor
+    public DonationManagement() {
+        donationStatus = "Scheduled";
+        donatedUnits = 0;
+    }
+
+    // Parameterized Constructor
+    public DonationManagement(int donationId, int donorId, int hospitalId,
+                              String donationDate, int donatedUnits,
+                              String donationStatus) {
+        this.donationId = donationId;
+        this.donorId = donorId;
+        this.hospitalId = hospitalId;
+        this.donationDate = donationDate;
+        this.donatedUnits = donatedUnits;
+        this.donationStatus = donationStatus;
+    }
+
+    // 1. Schedule Donation
+    public void scheduleDonation() {
+        System.out.print("Enter Donation ID: ");
+        donationId = input.nextInt();
+
+        System.out.print("Enter Donor ID: ");
+        donorId = input.nextInt();
+
+        System.out.print("Enter Hospital ID: ");
+        hospitalId = input.nextInt();
+        input.nextLine();
+
+        System.out.print("Enter Donation Date (DD-MM-YYYY): ");
+        donationDate = input.nextLine();
+
+        donatedUnits = 0;
+        donationStatus = "Scheduled";
+
+        System.out.println("Donation scheduled successfully!");
+    }
+
+    // 2. Complete Donation
+    public void completeDonation() {
+        if (!donationStatus.equalsIgnoreCase("Scheduled")) {
+            System.out.println(
+                "Only scheduled donations can be completed."
+            );
+            return;
+        }
+
+        System.out.print("Enter number of units donated: ");
+        int units = input.nextInt();
+
+        if (units <= 0) {
+            System.out.println("Invalid units. Enter a positive value.");
+            return;
+        }
+
+        donatedUnits = units;
+        donationStatus = "Completed";
+
+        System.out.println("Donation completed successfully!");
+    }
+
+    // 3. Cancel Donation
+    public void cancelDonation() {
+        if (!donationStatus.equalsIgnoreCase("Scheduled")) {
+            System.out.println(
+                "Only scheduled donations can be cancelled."
+            );
+            return;
+        }
+
+        donationStatus = "Cancelled";
+        System.out.println("Donation cancelled successfully!");
+    }
+
+    // 4. Update Donation Status
+    public void updateDonationStatus() {
+        System.out.println("Select New Status:");
+        System.out.println("1. Scheduled");
+        System.out.println("2. Completed");
+        System.out.println("3. Cancelled");
+        System.out.print("Enter your choice: ");
+
+        int choice = input.nextInt();
+
+        switch (choice) {
+            case 1:
+                if (donationStatus.equalsIgnoreCase("Completed")
+                        || donationStatus.equalsIgnoreCase("Cancelled")) {
+                    System.out.println(
+                        "Cannot reschedule a completed or cancelled donation."
+                    );
+                } else {
+                    donationStatus = "Scheduled";
+                    System.out.println("Status updated to Scheduled.");
+                }
+                break;
+
+            case 2:
+                completeDonation();
+                break;
+
+            case 3:
+                cancelDonation();
+                break;
+
+            default:
+                System.out.println("Invalid choice!");
+        }
+    }
+
+    // 5. Display Donation Details
+    public void displayDonation() {
+        System.out.println("\n===== DONATION DETAILS =====");
+        System.out.println("Donation ID   : " + donationId);
+        System.out.println("Donor ID      : " + donorId);
+        System.out.println("Hospital ID   : " + hospitalId);
+        System.out.println("Donation Date : " + donationDate);
+        System.out.println("Donated Units : " + donatedUnits);
+        System.out.println("Status        : " + donationStatus);
+        System.out.println("============================");
+    }
+
+    // Main Method for Testing Module 4
+    public static void main(String[] args) {
+        DonationManagement donation = new DonationManagement();
+
+        int choice;
+
+        do {
+            System.out.println("\n===== LIFELINK DONATION MANAGEMENT =====");
+            System.out.println("1. Schedule Donation");
+            System.out.println("2. Complete Donation");
+            System.out.println("3. Cancel Donation");
+            System.out.println("4. Update Donation Status");
+            System.out.println("5. Display Donation Details");
+            System.out.println("6. Exit");
+            System.out.print("Enter your choice: ");
+
+            choice = input.nextInt();
+
+            switch (choice) {
+                case 1:
+                    donation.scheduleDonation();
+                    break;
+
+                case 2:
+                    donation.completeDonation();
+                    break;
+
+                case 3:
+                    donation.cancelDonation();
+                    break;
+
+                case 4:
+                    donation.updateDonationStatus();
+                    break;
+
+                case 5:
+                    donation.displayDonation();
+                    break;
+
+                case 6:
+                    System.out.println(
+                        "Exiting Donation Management Module..."
+                    );
+                    break;
+
+                default:
+                    System.out.println("Invalid choice! Try again.");
+            }
+
+        } while (choice != 6);
+    }
+}
